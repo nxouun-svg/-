@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부산보건고등학교 방송부 ON AIR - 신입 부원 모집</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#090D16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        onair: {
+                            DEFAULT: '#EF4444',
+                            glow: '#F87171',
+                            dark: '#DC2626',
+                        }
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스크롤바 및 미세 스타일 보정 */
+        body {
+            background-color: #090D16;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .onair-shadow {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .viewfinder-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: rgba(248, 250, 252, 0.35);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-onair selection:text-white">
+
+    <!-- 상단 내비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 로고 & ON AIR 표시 -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-onair opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-onair"></span>
+                </span>
+                <span class="font-black text-base sm:text-xl tracking-tight text-white">
+                    부산보건고등학교 방송부 <span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 ml-1 rounded bg-onair/20 text-onair-glow border border-onair/40">ON AIR</span>
+                </span>
+            </a>
+
+            <!-- 데스크톱 메뉴 -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-white transition-colors">첫 화면</a>
+                <a href="#about" class="hover:text-white transition-colors">주요 활동</a>
+                <a href="#location" class="hover:text-white transition-colors">오시는 길</a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-onair hover:bg-onair-dark text-white font-bold transition-all shadow-lg shadow-onair/20">
+                    문의 및 지원
+                </a>
+            </nav>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-studio-900/95 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">첫 화면</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">소개할 것 (주요 활동)</a>
+            <a href="#location" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">오시는 길</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold text-center bg-onair text-white mt-2">문의하기</a>
+        </div>
+    </header>
+
+    <!-- 1. 첫 화면 (Hero Section) -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 sm:px-6 overflow-hidden">
+        <!-- 배경 은은한 스튜디오 조명 그라데이션 -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] h-[320px] sm:h-[600px] bg-onair/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[250px] h-[250px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- 뷰파인더 프레임 장식 -->
+        <div class="relative max-w-4xl w-full mx-auto p-6 sm:p-12 rounded-3xl glass-card shadow-2xl">
+            <!-- 뷰파인더 모서리 가이드 -->
+            <div class="viewfinder-corner top-4 left-4 border-t-2 border-l-2 rounded-tl-md"></div>
+            <div class="viewfinder-corner top-4 right-4 border-t-2 border-r-2 rounded-tr-md"></div>
+            <div class="viewfinder-corner bottom-4 left-4 border-b-2 border-l-2 rounded-bl-md"></div>
+            <div class="viewfinder-corner bottom-4 right-4 border-b-2 border-r-2 rounded-br-md"></div>
+
+            <!-- 상단 상태바 (REC & 타임코드) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-8 text-xs sm:text-sm font-mono text-slate-400">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-onair/15 border border-onair/40 text-onair-glow font-bold onair-shadow">
+                    <span class="w-2.5 h-2.5 rounded-full bg-onair animate-pulse-fast"></span>
+                    <span>REC ● ON AIR</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline">BUSAN HEALTH HS · CH-01</span>
+                    <span id="live-timecode" class="px-2.5 py-1 rounded bg-slate-900/80 text-slate-300 border border-slate-700/70">00:00:00:00</span>
+                </div>
+            </div>
+
+            <!-- 메인 카피 & 서브 카피 -->
+            <div class="text-center sm:text-left space-y-6">
+                <p class="inline-block text-sm sm:text-base font-bold text-onair-glow tracking-wide">
+                    부산보건고등학교 · 방송과 방송장비에 관심 있는 학생 주목!
+                </p>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight break-keep">
+                    학교생활의 한 장면을 <br class="hidden sm:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-onair-glow">같이 찍고 뛸 학생</span>을 찾습니다.
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed break-keep">
+                    카메라 뷰파인더 너머의 생생한 현장부터, 오디오 믹서 페이더를 올리는 짜릿한 순간까지. 
+                    부산보건고등학교의 소리와 화면을 직접 책임질 열정 가득한 신입 부원을 기다립니다.
+                </p>
+
+                <!-- 장비 키워드 뱃지 -->
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                    <span class="px-3 py-1 rounded-full text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700">#카메라_촬영</span>
+                    <span class="px-3 py-1 rounded-full text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700">#음향_오디오믹서</span>
+                    <span class="px-3 py-1 rounded-full text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700">#영상_송출연출</span>
+                </div>
+
+                <!-- CTA 버튼 그룹 -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-4">
+                    <a href="#about" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-onair hover:bg-onair-dark text-white font-bold text-base transition-all shadow-lg shadow-onair/25">
+                        <span>방송부 활동 살펴보기</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-700 transition-all">
+                        <span>궁금한 점 문의하기</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 소개할 것 (주요 활동 3가지) -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- 섹션 타이틀 -->
+            <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16 space-y-3">
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-onair-glow">WHAT WE DO</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white">방송부는 이런 일을 합니다</h2>
+                <p class="text-sm sm:text-base text-slate-400 break-keep">
+                    장비를 다루는 기술부터 현장의 호흡을 읽는 센스까지, 방송부만의 핵심 활동을 소개합니다.
+                </p>
+            </div>
+
+            <!-- 3대 핵심 활동 카드 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- 활동 1: 행사의 한 장면을 카메라로 담기 -->
+                <article class="group rounded-2xl glass-card p-6 sm:p-8 hover:border-onair/50 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-onair/15 border border-onair/30 flex items-center justify-center text-onair-glow group-hover:scale-110 transition-transform">
+                                <!-- 카메라 아이콘 SVG -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-slate-500">MISSION 01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 break-keep">
+                            행사의 한 장면을 카메라로 담기
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 break-keep">
+                            체육대회, 축제, 입학식 등 학교의 가장 뜨거운 현장을 직접 누빕니다. 캠코더와 DSLR 카메라를 활용해 학생들의 열정과 생생한 표정을 기록하고 영상으로 남깁니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">캠코더·카메라 운용</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">현장 스케치 촬영</span>
+                    </div>
+                </article>
+
+                <!-- 활동 2: 학교의 중요 안내방송 -->
+                <article class="group rounded-2xl glass-card p-6 sm:p-8 hover:border-onair/50 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                <!-- 마이크/음향 아이콘 SVG -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-slate-500">MISSION 02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 break-keep">
+                            학교의 중요 안내방송
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 break-keep">
+                            전교생을 위한 긴급 공지, 시험 안내, 교내 주요 행사 및 전달 사항을 정확하고 또렷한 소리로 전달합니다. 오디오 콘솔과 마이크 밸런스를 세밀하게 조절하며 학교의 목소리를 책임집니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">오디오 믹서 제어</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">교내 스피커 송출</span>
+                    </div>
+                </article>
+
+                <!-- 활동 3: 강의 방송이나 학교 자료 송출 -->
+                <article class="group rounded-2xl glass-card p-6 sm:p-8 hover:border-onair/50 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
+                                <!-- 송출/모니터 아이콘 SVG -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-slate-500">MISSION 03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 break-keep">
+                            강의 방송이나 학교 자료 송출
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 break-keep">
+                            안전교육 영상, 특강 실시간 중계, 학교 홍보 자료를 각 학급 TV로 매끄럽게 송출합니다. 스위처와 송출 시스템을 다루며 실시간 방송 시스템의 핵심을 경험합니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">영상 스위처·송출</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-700/80">실시간 중계 시스템</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- 초보자 환영 배너 -->
+            <div class="mt-10 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800/90 to-slate-900 border border-slate-700/80 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="hidden sm:flex w-12 h-12 rounded-full bg-onair/20 text-onair-glow items-center justify-center shrink-0 font-black text-lg">
+                        TIP
+                    </div>
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold text-white">장비를 한 번도 다뤄보지 않았어도 괜찮나요?</h4>
+                        <p class="text-sm text-slate-300 mt-1 break-keep">물론입니다! 선배 부원들이 카메라 세팅부터 오디오 콘솔 조작법까지 기초부터 꼼꼼하게 알려드립니다.</p>
+                    </div>
+                </div>
+                <a href="#location" class="shrink-0 px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold transition-colors">
+                    방송실 구경하러 가기 →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 오시는 길 (Location / Directions) -->
+    <section id="location" class="py-20 sm:py-28 px-4 sm:px-6 bg-studio-900/50 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-onair-glow">LOCATION</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white">부산보건고 방송실 오시는 길</h2>
+                <p class="text-sm sm:text-base text-slate-400 break-keep">
+                    실제 방송 장비가 궁금하거나 직접 이야기를 나누고 싶다면 언제든 본관 3층 방송실 문을 두드려 주세요!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- 왼쪽: 층별 안내 시각 도면 카드 -->
+                <div class="lg:col-span-7 rounded-2xl glass-card p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-onair"></span>
+                            교내 위치 안내도 (부산보건고등학교 본관 3층)
+                        </span>
+                        <span class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">MAIN BLDG 3F</span>
+                    </div>
+
+                    <!-- 직관적인 교내 복도 도식화 UI -->
+                    <div class="bg-studio-950 rounded-xl p-5 sm:p-6 border border-slate-800 space-y-4">
+                        <!-- 위쪽 교실 라인 -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                            <div class="p-3 sm:p-4 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-400 text-xs sm:text-sm flex items-center justify-center">
+                                중앙 계단 / 복도
+                            </div>
+                            <div class="p-3 sm:p-4 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center">
+                                생활안전부 (생안부)
+                            </div>
+                            <!-- 방송실 하이라이트 (생안부 바로 옆 오른쪽) -->
+                            <div class="relative p-3 sm:p-4 rounded-lg bg-onair/20 border-2 border-onair text-white font-bold text-xs sm:text-sm onair-shadow">
+                                <span class="block text-[10px] text-onair-glow font-mono mb-0.5">ON AIR ●</span>
+                                방송실 (스튜디오)
+                            </div>
+                        </div>
+
+                        <!-- 중앙 복도 동선 -->
+                        <div class="relative py-3 px-4 rounded-lg bg-slate-900/60 border border-dashed border-slate-700 flex items-center justify-between text-xs text-slate-400">
+                            <span>◀ 본관 3층 복도</span>
+                            <span class="text-onair-glow font-semibold tracking-wider">─── 생안부 바로 옆 오른쪽 ───▶</span>
+                            <span>복도 끝 ▶</span>
+                        </div>
+
+                        <!-- 아래쪽 설명 -->
+                        <p class="text-xs sm:text-sm text-slate-400 text-center pt-1 break-keep">
+                            ※ 부산보건고등학교 본관 3층으로 올라오신 후, <strong class="text-slate-200">'생활안전부(생안부)' 바로 옆 오른쪽 문(ON AIR 표시등)</strong>으로 오시면 됩니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 방문 시간 및 안내 정보 -->
+                <div class="lg:col-span-5 rounded-2xl glass-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-onair-glow shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">상세 위치</h3>
+                                <p class="text-sm text-slate-300 mt-1">부산보건고등학교 본관 3층 생안부 바로 옆 오른쪽</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">방문 가능 시간</h3>
+                                <p class="text-sm text-slate-300 mt-1">점심시간: 12:40 ~ 13:25</p>
+                                <p class="text-sm text-slate-300">방과 후: 15:30 또는 16:20부터</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-sky-400 shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">방문 에티켓 안내</h3>
+                                <p class="text-sm text-slate-300 mt-1 break-keep">
+                                    방문 시 <span class="text-onair-glow font-bold">방송실 담당 선생님께 여쭙거나 방송부 부장·차장에게 먼저 문의</span>해 주세요.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800">
+                        <a href="#contact" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold border border-slate-700 transition-colors">
+                            방문 전 미리 질문 남기기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 문의 섹션 (Inquiry / Contact) -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-onair-glow">CONTACT & Q&A</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white">무엇이든 물어보세요</h2>
+                <p class="text-sm sm:text-base text-slate-400 break-keep">
+                    방송부 활동, 모집 일정, 장비 체험 등 궁금한 점이 있다면 편하게 메시지를 남겨주세요.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                <!-- 왼쪽: 빠른 연락처 및 자주 묻는 질문 안내 -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="rounded-2xl glass-card p-6 space-y-5">
+                        <h3 class="text-lg font-bold text-white">빠른 문의 채널</h3>
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-onair/20 text-onair-glow font-bold text-xs mt-0.5">직접 방문</span>
+                                <span>점심시간 본관 3층 생안부 옆 방송실 방문 상담</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold text-xs mt-0.5">교내 공지</span>
+                                <span>각 학년 게시판 모집 포스터 QR 확인</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 font-bold text-xs mt-0.5">SNS DM</span>
+                                <span>부산보건고 방송부 공식 계정 (@bhhs_broadcast)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 간단한 FAQ 카드 -->
+                    <div class="rounded-2xl glass-card p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white">자주 묻는 질문</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <p class="font-bold text-slate-200">Q. 점심시간 활동이 많나요?</p>
+                                <p class="text-slate-400 mt-1 text-xs leading-relaxed">당번제로 운영되어 일주일에 1~2회 정도만 점심방송을 담당하며, 식사 시간은 충분히 보장됩니다.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <p class="font-bold text-slate-200">Q. 어떤 분야를 선택할 수 있나요?</p>
+                                <p class="text-slate-400 mt-1 text-xs leading-relaxed">카메라 촬영, 음향 엔지니어, 영상 송출·편집, 아나운서 등 희망 분야를 우선 배치합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 문의 작성 폼 (순수 클라이언트 JS 동작) -->
+                <div class="md:col-span-3 rounded-2xl glass-card p-6 sm:p-8">
+                    <form id="inquiry-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="student-id" class="block text-sm font-semibold text-slate-300 mb-2">학년 / 반</label>
+                                <input type="text" id="student-id" required placeholder="예: 1학년 3반"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-onair transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label for="student-name" class="block text-sm font-semibold text-slate-300 mb-2">이름</label>
+                                <input type="text" id="student-name" required placeholder="예: 김방송"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-onair transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">관심 분야 (복수 선택 가능)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="interest" value="카메라 촬영" class="peer sr-only">
+                                    <div class="px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-center text-xs sm:text-sm text-slate-300 peer-checked:bg-onair/20 peer-checked:border-onair peer-checked:text-white font-medium transition-all">
+                                        카메라 촬영
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="interest" value="음향/오디오" class="peer sr-only">
+                                    <div class="px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-center text-xs sm:text-sm text-slate-300 peer-checked:bg-onair/20 peer-checked:border-onair peer-checked:text-white font-medium transition-all">
+                                        음향/오디오
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer col-span-2 sm:col-span-1">
+                                    <input type="checkbox" name="interest" value="방송 송출/연출" class="peer sr-only">
+                                    <div class="px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-center text-xs sm:text-sm text-slate-300 peer-checked:bg-onair/20 peer-checked:border-onair peer-checked:text-white font-medium transition-all">
+                                        방송 송출/연출
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-message" class="block text-sm font-semibold text-slate-300 mb-2">문의 내용 또는 지원 한마디</label>
+                            <textarea id="inquiry-message" rows="4" required placeholder="궁금한 점이나 방송부에서 해보고 싶은 활동을 자유롭게 적어주세요!"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-onair transition-colors text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-onair hover:bg-onair-dark text-white font-bold text-base transition-all shadow-lg shadow-onair/25 flex items-center justify-center gap-2">
+                            <span>문의 메시지 전송하기</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-slate-800/80 py-10 px-4 text-center text-slate-500 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 font-bold text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-onair"></span>
+                <span>부산보건고등학교 방송부 BROADCASTING CLUB</span>
+            </div>
+            <p>학교생활의 한 장면을 같이 찍고 뛸 학생을 기다립니다.</p>
+        </div>
+    </footer>
+
+    <!-- 커스텀 알림 모달 (alert() 대체) -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-studio-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform transition-all">
+            <div class="w-12 h-12 rounded-full bg-onair/20 text-onair-glow flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white text-center mb-2">접수가 완료되었습니다!</h3>
+            <p id="modal-summary" class="text-sm text-slate-300 text-center leading-relaxed mb-6 break-keep"></p>
+            <div class="bg-slate-950 rounded-xl p-4 mb-6 border border-slate-800 text-xs text-slate-400 space-y-1">
+                <p class="font-semibold text-slate-200">안내 사항</p>
+                <p>작성하신 내용은 현재 화면에서 확인되었으며, 점심시간에 부산보건고등학교 본관 3층 생안부 바로 옆 오른쪽 방송실로 오시면 바로 상담받으실 수 있습니다.</p>
+            </div>
+            <button id="close-modal-btn" type="button" class="w-full py-3 rounded-xl bg-onair hover:bg-onair-dark text-white font-bold text-sm transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- 바닐라 JavaScript 로직 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 모바일 햄버거 메뉴 토글
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+
+            // 모바일 메뉴 링크 클릭 시 메뉴 자동 닫기
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // 2. 실시간 방송 타임코드 시계 애니메이션
+            const timecodeEl = document.getElementById('live-timecode');
+            let frames = 0;
+
+            function updateTimecode() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                frames = (frames + 1) % 30;
+                const ff = String(frames).padStart(2, '0');
+                if (timecodeEl) {
+                    timecodeEl.textContent = `${hh}:${mm}:${ss}:${ff}`;
+                }
+            }
+            setInterval(updateTimecode, 33);
+
+            // 3. 문의 폼 제출 처리 (외부 DB 없이 클라이언트 모달 피드백)
+            const inquiryForm = document.getElementById('inquiry-form');
+            const feedbackModal = document.getElementById('feedback-modal');
+            const modalSummary = document.getElementById('modal-summary');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const studentId = document.getElementById('student-id').value.trim();
+                const studentName = document.getElementById('student-name').value.trim();
+                const checkedInterests = Array.from(document.querySelectorAll('input[name="interest"]:checked'))
+                    .map(cb => cb.value);
+
+                const interestText = checkedInterests.length > 0
+                    ? `관심 분야(${checkedInterests.join(', ')})`
+                    : '방송부 활동';
+
+                modalSummary.innerHTML = `<strong class="text-white">${studentId} ${studentName}</strong> 학생의 <span class="text-onair-glow font-semibold">${interestText}</span> 문의가 준비되었습니다!`;
+
+                feedbackModal.classList.remove('hidden');
+                feedbackModal.classList.add('flex');
+                inquiryForm.reset();
+            });
+
+            // 모달 닫기 이벤트
+            function closeModal() {
+                feedbackModal.classList.add('hidden');
+                feedbackModal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            feedbackModal.addEventListener('click', (e) => {
+                if (e.target === feedbackModal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
